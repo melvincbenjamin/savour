@@ -1,0 +1,92 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=Pinyon+Script&family=Jost:wght@400;500;600&display=swap");
+
+:root {
+  --sv-bg: #fbf3dc;
+  --sv-bg2: #f4e8c4;
+  --sv-green: #17330f;
+  --sv-gold: #b98a14;
+  --sv-gold2: #e0b33a;
+  --sv-card: #fffaf0;
+  --sv-line: rgba(23, 51, 15, 0.18);
+  --sv-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --sv-script: "Pinyon Script", "Brush Script MT", cursive;
+
+  /* Re-point Bootstrap's own variables to the brand */
+  --bs-body-bg: var(--sv-bg);
+  --bs-body-color: var(--sv-green);
+  --bs-body-font-family: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bs-body-font-size: 1.05rem;
+  --bs-link-color-rgb: 23, 51, 15;
+  --bs-link-hover-color-rgb: 185, 138, 20;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+:focus-visible { outline: 3px solid var(--sv-gold2); outline-offset: 3px; }
+
+.sv-serif, h1, h2, h3, h4, h5 { font-family: var(--sv-serif); }
+.sv-script { font-family: var(--sv-script); font-weight: 400; }
+.sv-h2 { font-size: clamp(2rem, 5vw, 2.9rem); font-weight: 600; line-height: 1.1; }
+
+/* Navbar */
+.sv-nav { background: var(--sv-bg); border-bottom: 1px solid var(--sv-line); }
+.sv-brand { font-family: var(--sv-serif); font-weight: 800; font-size: 1.35rem; }
+.sv-brand .sv-script { color: var(--sv-gold); font-size: 1.4rem; margin-left: 0.25rem; }
+.sv-nav .nav-link { font-weight: 500; }
+
+/* Buttons */
+.btn-sv-green {
+  --bs-btn-color: var(--sv-bg); --bs-btn-bg: var(--sv-green); --bs-btn-border-color: var(--sv-gold);
+  --bs-btn-hover-color: var(--sv-bg); --bs-btn-hover-bg: #0f2209; --bs-btn-hover-border-color: var(--sv-gold2);
+  --bs-btn-active-color: var(--sv-bg); --bs-btn-active-bg: #0f2209; --bs-btn-active-border-color: var(--sv-gold2);
+  border-width: 2px; font-weight: 600;
+}
+.btn-sv-gold {
+  --bs-btn-color: var(--sv-green); --bs-btn-bg: var(--sv-gold2); --bs-btn-border-color: var(--sv-gold2);
+  --bs-btn-hover-color: var(--sv-green); --bs-btn-hover-bg: #ecc455; --bs-btn-hover-border-color: #ecc455;
+  --bs-btn-active-color: var(--sv-green); --bs-btn-active-bg: #ecc455; --bs-btn-active-border-color: #ecc455;
+  border-width: 2px; font-weight: 600;
+}
+
+/* Hero */
+.sv-hero { background: radial-gradient(ellipse at 50% 0, var(--sv-bg2), var(--sv-bg) 70%); }
+.sv-cloche { width: 150px; height: auto; color: var(--sv-gold); }
+.sv-title { font-weight: 800; font-size: clamp(3.4rem, 13vw, 7.5rem); letter-spacing: -0.02em; margin: 0.5rem 0 0; line-height: 1.05; }
+.sv-by { font-size: clamp(2.2rem, 7vw, 3.6rem); color: var(--sv-gold); margin-top: -0.4rem; }
+.sv-sub {
+  display: flex; align-items: center; gap: 1rem; max-width: 620px;
+  letter-spacing: 0.35em; font-weight: 500; font-size: 0.9rem; margin-top: 1.2rem;
+}
+.sv-sub::before, .sv-sub::after { content: ""; flex: 1; height: 2px; background: var(--sv-gold); }
+.sv-tag { font-family: var(--sv-serif); font-style: italic; font-size: 1.6rem; }
+
+/* Sections */
+.sv-alt { background: var(--sv-bg2); }
+.sv-card {
+  background: var(--sv-card); border: 1px solid var(--sv-line); border-top: 4px solid var(--sv-gold);
+  border-radius: 6px 6px 22px 6px;
+}
+.sv-icon { color: var(--sv-gold); }
+.sv-step {
+  width: 2.3rem; height: 2.3rem; border-radius: 50%; display: grid; place-items: center;
+  background: var(--sv-green); color: var(--sv-bg); border: 2px solid var(--sv-gold);
+  font-family: var(--sv-serif); font-weight: 800;
+}
+
+/* Order form */
+.sv-dark { background: var(--sv-green); color: #fbf3dc; }
+.sv-dark .form-control, .sv-dark .form-select { background-color: #fbf3dc; color: var(--sv-green); border: 2px solid transparent; }
+.sv-dark .form-control:focus, .sv-dark .form-select:focus { border-color: var(--sv-gold2); box-shadow: none; }
+.sv-dark label { font-weight: 500; }
+
+/* Contact + footer */
+.sv-phone {
+  font-family: var(--sv-serif); font-weight: 800; font-size: 1.6rem; text-decoration: none;
+  border-bottom: 2px solid var(--sv-gold);
+}
+.sv-footer { background: var(--sv-green); color: #fbf3dc; border-top: 3px solid var(--sv-gold); }
+.sv-motto { font-size: 2rem; color: var(--sv-gold2); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sv-cloche { animation: sv-lift 1.2s ease-out both; }
+  @keyframes sv-lift { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+}
